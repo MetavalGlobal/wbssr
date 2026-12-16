@@ -1,0 +1,16 @@
+<%
+  const visitBtn = '<a href="' + METAVAL_URL + '" target="_blank" rel="noopener noreferrer" class="btn-outline mt-8">' + m.businesses.visit + icon('arrow-up-right', 'h-4 w-4') + '</a>'
+%>
+<%- include('../partials/page-hero', { crumbs: [[m.businesses.title]], title: m.businesses.title, intro: m.businesses.intro, heroExtra: visitBtn }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <ul class="grid gap-5 sm:grid-cols-2">
+      <% BUSINESSES.forEach(function (b) { const c = m.businesses.items[b.id] %>
+        <li><%- include('../partials/link-card', { href: to.business(b.id), title: c.name, text: c.overview, image: b.image }) %></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/cta-band', { cta: { href: to.contact({ type: 'business' }) } }) %>

@@ -1,0 +1,11 @@
+node_modules/
+public/css/site.css
+public/css/site.*.css
+public/js/site.*.js
+public/asset-manifest.json
+public/assets/img/*-[0-9]*w.webp
+public/assets/img-manifest.json
+npm-debug.log*
+.env
+data/submissions/
+uploads/

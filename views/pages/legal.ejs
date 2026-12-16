@@ -1,0 +1,48 @@
+<%
+  const title = m.legal.titles[id] || id
+  const allIds = [...FOOTER_LEGAL, 'copyright']
+  const questions = m.legal.questionsText
+    .replace('{email}', '<a href="mailto:' + COMPANY.email + '" class="link">' + COMPANY.email + '</a>')
+    .replace('{phone}', '<a href="' + telHref(COMPANY.phone) + '" class="link">' + COMPANY.phone + '</a>')
+%>
+<%- include('../partials/page-hero', { crumbs: [[title]], title: title, intro: doc.lead }) %>
+
+<div class="container-page grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
+  <nav aria-label="<%= m.footer.legalNav %>" class="lg:col-span-3">
+    <ul class="space-y-1 border-l border-line text-[15px]">
+      <% allIds.forEach(function (l) { %>
+        <li><a href="<%= to.legal(l) %>" <%= l === id ? 'aria-current="page"' : '' %> class="-ms-px block border-s-2 py-1.5 ps-4 <%= l === id ? 'border-signal font-semibold text-navy dark:text-white' : 'border-transparent text-ink-muted hover:text-navy dark:hover:text-white' %>"><%= m.legal.titles[l] || l %></a></li>
+      <% }) %>
+    </ul>
+  </nav>
+  <article class="prose-legal lg:col-span-8 lg:col-start-5">
+    <p class="!mt-4 text-sm text-ink-muted"><%= m.legal.englishOnly %></p>
+    <% if (doc.effective) { %>
+      <p class="text-sm font-semibold text-ink"><%= m.legal.effective %>: <time class="font-normal text-ink-muted"><%= doc.effective %></time></p>
+    <% } else if (doc.kind === 'draft') { %>
+      <p class="text-sm font-semibold text-ink-muted"><%= m.legal.effective %>: <%- rich('[[TBC: effective date]]') %></p>
+    <% } %>
+    <% doc.sections.forEach(function (s) { %>
+      <section id="<%= s.id %>" class="mt-10 scroll-mt-40 border-t border-line pt-8">
+        <h2><%= s.id === 'contains' ? m.legal.willContain : s.id === 'facts' ? m.legal.facts : s.title %></h2>
+        <% s.body.forEach(function (b) { %>
+          <% if ('p' in b) { %><p><%- rich(b.p) %></p>
+          <% } else if ('ul' in b) { %><ul><% b.ul.forEach(function (x) { %><li><%- rich(x) %></li><% }) %></ul>
+          <% } else if ('h' in b) { %><h3 class="t-h3 mt-6"><%= b.h %></h3><% } %>
+        <% }) %>
+      </section>
+    <% }) %>
+    <section class="mt-10 border-t border-line pt-8">
+      <h2><%= m.legal.questions %></h2>
+      <p><%- questions %></p>
+      <% if (id === 'machine-readable-files') { %>
+        <ul>
+          <li><a href="/sitemap.xml" class="link">sitemap.xml</a></li>
+          <li><a href="/robots.txt" class="link">robots.txt</a></li>
+          <li><a href="/llms.txt" class="link">llms.txt (AI / LLM Summary Index)</a></li>
+          <li><a href="/llms-full.txt" class="link">llms-full.txt (Full Machine-Readable Dossier)</a></li>
+        </ul>
+      <% } %>
+    </section>
+  </article>
+</div>

@@ -1,0 +1,23 @@
+<%
+  /* locals: tone ('dark'|'light'), compact(bool) */
+  const _tone = (typeof tone !== 'undefined' && tone) || 'dark'
+  const _compact = typeof compact !== 'undefined' && compact
+  const cur = localeLinks.find((l) => l.current) || localeLinks[0]
+  const sumCls = _tone === 'dark' ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy-100'
+%>
+<details class="relative" data-select>
+  <summary class="flex min-h-[40px] cursor-pointer list-none items-center gap-1.5 rounded px-2 py-1.5 text-[15px] <%= sumCls %>">
+    <%- icon('globe', 'h-[18px] w-[18px]') %>
+    <% if (!_compact) { %><span><%= m.header.global %> · <%= cur.label %></span><% } else { %><span class="sr-only"><%= m.header.language %>: <%= cur.label %></span><% } %>
+    <%- icon('chevron-down', 'h-4 w-4') %>
+  </summary>
+  <div role="menu" aria-label="<%= m.header.languageChange %>" class="absolute end-0 top-full z-50 mt-2 w-60 rounded-md border border-line bg-white p-1.5 text-ink shadow-panel">
+    <% localeLinks.forEach(function (l) { %>
+      <a href="<%= l.href %>" dir="<%= l.dir %>" hreflang="<%= l.code === 'en-AU' ? 'en-au' : l.code %>" <%= l.current ? 'aria-current="true"' : '' %> class="flex items-center gap-2 rounded px-3 py-2 text-start text-[15px] hover:bg-graphite-100 <%= l.current ? 'font-semibold text-navy' : 'text-ink' %>">
+        <span class="<%= l.current ? 'text-signal-700' : 'invisible' %>"><%- icon('check', 'h-4 w-4') %></span>
+        <span><%= l.label %></span>
+      </a>
+    <% }) %>
+    <p class="border-t border-line px-3 pb-1 pt-2.5 text-xs text-ink-muted"><%= m.languages.moreToCome %></p>
+  </div>
+</details>

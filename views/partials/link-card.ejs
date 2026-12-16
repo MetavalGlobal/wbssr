@@ -1,0 +1,15 @@
+<%
+  /* locals: href, title, text, image(optional) */
+  const _img = typeof image !== 'undefined' ? image : null
+%>
+<a href="<%= href %>" class="card card-hover group flex h-full flex-col overflow-hidden">
+  <% if (_img) { %>
+    <%- include('image', { name: _img, alt: title, cls: 'aspect-[16/10] w-full', sizes: '(min-width:1024px) 30vw, 100vw', label: false }) %>
+  <% } %>
+  <div class="flex flex-1 flex-col p-5">
+    <% if (typeof eyebrow !== 'undefined' && eyebrow) { %><p class="mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-signal-700"><%= eyebrow %></p><% } %>
+    <h3 class="t-h3 text-navy group-hover:text-blue"><%= title %></h3>
+    <% if (typeof text !== 'undefined' && text) { %><p class="mt-2 flex-1 text-[15px] text-ink-muted"><%= text %></p><% } %>
+    <span class="arrow-link mt-4 text-sm"><%= m.common.learnMore %><%- icon('arrow-right', 'h-4 w-4') %></span>
+  </div>
+</a>

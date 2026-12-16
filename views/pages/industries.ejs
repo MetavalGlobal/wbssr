@@ -1,0 +1,13 @@
+<%- include('../partials/page-hero', { crumbs: [[m.industries.title]], title: m.industries.title, intro: m.industries.intro }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <% INDUSTRIES.forEach(function (i) { const c = m.industries.items[i.id] %>
+        <li><%- include('../partials/link-card', { href: to.industry(i.id), title: c.name, text: c.summary, image: i.image }) %></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/cta-band', { cta: { title: m.industries.labels.enquire, text: m.industries.labels.enquireText, href: to.contact({ type: 'application' }), cta: m.industries.labels.enquire } }) %>

@@ -1,0 +1,31 @@
+<%
+  const chip = (a) => 'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ' + (a ? 'border-navy bg-navy text-white shadow-sm' : 'border-line bg-white text-navy hover:border-navy-300 hover:bg-slate-50')
+  const cards = typeof posts !== 'undefined' ? posts : []
+%>
+<%- include('../partials/page-hero', { crumbs: [[pageTitle]], title: pageTitle, intro: pageIntro }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <div role="group" aria-label="Filter blog posts by category" class="flex flex-wrap gap-2">
+      <a href="/blog" class="<%= chip(!cat) %>" <%= !cat ? 'aria-current="true"' : '' %>>All Articles</a>
+      <% categories.forEach(function (ca) { %>
+        <a href="/blog?category=<%= ca %>" class="<%= chip(cat === ca) %>" <%= cat === ca ? 'aria-current="true"' : '' %>><%= categoryLabels[ca] || ca %></a>
+      <% }) %>
+    </div>
+
+    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <% cards.forEach(function (p) { %>
+        <li class="fx"><%- include('../partials/blog-card', { item: p, categoryLabels: categoryLabels }) %></li>
+      <% }) %>
+    </ul>
+
+    <% if (!cards.length) { %>
+      <div class="mt-8 rounded-xl border border-line bg-graphite-100 p-12 text-center text-ink-muted">
+        <p class="text-lg font-medium text-navy">No articles found in this category.</p>
+        <p class="mt-2 text-sm">Check back shortly as our technical engineering team publishes regular guides and updates.</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/cta-band') %>

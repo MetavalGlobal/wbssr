@@ -1,0 +1,39 @@
+<%
+  /* locals: item = DB or static NEWS entry */
+  const c = (m.news.items && m.news.items[item.id]) ? m.news.items[item.id] : {
+    title: item.title || 'News Update',
+    excerpt: item.excerpt || ''
+  }
+  const title = item.title || c.title
+  const excerpt = item.excerpt || c.excerpt
+  const picName = item.image || CATEGORY_IMAGE[item.category] || 'calibration-lab'
+  const targetUrl = to.article(item.slug || item.id)
+  const itemDate = item.event_date ? (item.event_date instanceof Date ? item.event_date.toISOString().slice(0, 10) : String(item.event_date)) : item.date
+  const categoryLabel = (m.news.categories && m.news.categories[item.category]) || item.category || 'News'
+%>
+<article class="card card-hover group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-all hover:border-navy-300 hover:shadow-md">
+  <div class="relative aspect-[16/9] overflow-hidden bg-navy-900">
+    <%- include('image', { name: picName, alt: title, cls: 'h-full w-full', imgCls: 'transition-transform duration-500 group-hover:scale-[1.03]', sizes: '(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw', label: true }) %>
+    <span aria-hidden="true" class="absolute right-0 top-0 h-full w-2 bg-signal"></span>
+    <span aria-hidden="true" class="absolute right-2 top-0 h-2 w-8 bg-amber"></span>
+  </div>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-700 font-semibold"><%= categoryLabel %></span>
+      <span class="font-mono text-xs text-ink-muted">
+        <% if (itemDate) { %>
+          <time datetime="<%= itemDate %>"><%= formatDate(itemDate, localeDef.intl) %></time>
+        <% } else { %>
+          <%= m.common.dateTbc %>
+        <% } %>
+      </span>
+    </div>
+    <h3 class="t-h3 mt-3 font-semibold text-navy">
+      <a href="<%= targetUrl %>" class="after:absolute after:inset-0 hover:text-signal-700 transition-colors"><%= title %></a>
+    </h3>
+    <p class="mt-2 text-[15px] text-ink-muted line-clamp-3 leading-relaxed"><%= excerpt %></p>
+    <span class="arrow-link mt-auto pt-5 text-[15px] font-medium text-signal-700" aria-hidden="true">
+      <%= m.common.readMore %><%- icon('arrow-right', 'h-4 w-4') %>
+    </span>
+  </div>
+</article>

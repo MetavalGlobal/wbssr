@@ -1,0 +1,38 @@
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page max-w-3xl">
+    <p class="eyebrow"><%= m.search.title %></p>
+    <h1 class="t-h1 mt-2"><%= q ? fmt(m.search.resultsFor, { q: q }) : m.search.emptyTitle %></h1>
+    <form role="search" action="<%= lp('/search') %>" method="get" class="relative mt-6">
+      <label for="q-search" class="sr-only"><%= m.search.label %></label>
+      <input id="q-search" type="search" name="q" value="<%= q %>" placeholder="<%= m.search.placeholder %>" class="field rounded-full py-3 pe-12 text-lg" autofocus />
+      <button type="submit" aria-label="<%= m.search.submit %>" class="absolute end-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-navy hover:bg-navy-100"><%- icon('search', 'h-5 w-5') %></button>
+    </form>
+
+    <% if (results && results.length) { %>
+      <p class="mt-8 font-mono text-sm text-ink-muted"><%= results.length === 1 ? m.search.resultCountOne : fmt(m.search.resultCount, { n: results.length }) %></p>
+      <ul class="mt-4 divide-y divide-line rounded-md border border-line">
+        <% results.forEach(function (r) { %>
+          <li><a href="<%= r.to %>" class="block px-4 py-4 hover:bg-graphite-100">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-700"><%= m.search.types[r.type] %></span>
+            <span class="block font-semibold text-navy"><%= r.title %></span>
+            <% if (r.text) { %><span class="block text-sm text-ink-muted"><%= r.text %></span><% } %>
+          </a></li>
+        <% }) %>
+      </ul>
+    <% } else if (q) { %>
+      <div class="mt-8 rounded-md border border-line bg-graphite-100 p-6">
+        <p class="font-semibold text-navy"><%= fmt(m.search.noResultsTitle, { q: q }) %></p>
+        <p class="mt-1 text-ink-muted"><%= m.search.noResultsText %></p>
+        <a href="<%= to.contact() %>" class="arrow-link mt-4"><%= m.common.contactTeam %><%- icon('arrow-right', 'h-4 w-4') %></a>
+      </div>
+    <% } else { %>
+      <p class="mt-4 text-ink-muted"><%= m.search.emptyText %></p>
+      <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted"><%= m.search.suggestions %></p>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <% m.search.suggestionList.forEach(function (s) { %>
+          <a href="<%= to.search(s) %>" class="rounded-full border border-line px-3 py-1 text-sm text-navy hover:border-navy-300 hover:bg-graphite-100"><%= s %></a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>

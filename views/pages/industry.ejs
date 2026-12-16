@@ -1,0 +1,66 @@
+<%
+  const c = m.industries.items[ind.id]
+  const L = m.industries.labels
+  const measures = [...new Set(ind.products.map((p) => m.products.items[p] && m.products.items[p].measures).filter(Boolean))]
+  const isPhoto = ind.image.startsWith('photo-')
+  const asideName = (isPhoto && IMAGES[ind.products[0]]) ? ind.products[0] : ind.image
+  const svcHref = (s) => s === 'calibration' ? to.solution('calibration-testing') : to.contact({ type: s === 'application-support' ? 'application' : 'product', subject: 'service:' + s })
+%>
+<%- include('../partials/page-hero', {
+  crumbs: [[m.industries.title, to.industries()], [c.name]],
+  eyebrow: m.industries.title, title: c.name, intro: c.summary,
+  asideName: asideName, asideAlt: '', asideLabel: true,
+  asideFit: ind.image === 'calibration-lab' ? 'cover' : 'contain',
+  asideImgCls: ind.image === 'calibration-lab' ? '' : 'p-6'
+}) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2 class="t-h2"><%= L.overview %></h2>
+      <p class="mt-4 text-lg text-ink-muted"><%= c.overview %></p>
+      <h2 class="t-h3 mt-10"><%= L.challenges %></h2>
+      <ul class="mt-4 space-y-2.5">
+        <% c.challenges.forEach(function (ch) { %><li class="flex gap-3"><%- icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-signal-700') %><span><%= ch %></span></li><% }) %>
+      </ul>
+      <% if (isPhoto) { %>
+        <%- include('../partials/image', { name: ind.image, alt: fmt(L.photoAlt, { industry: c.name }), cls: 'mt-8 aspect-[3/2] rounded-md', sizes: '(min-width:1024px) 55vw, 100vw' }) %>
+      <% } else { %>
+        <p class="mt-8 text-sm text-ink-muted"><%= L.noImage %></p>
+      <% } %>
+    </div>
+    <aside class="space-y-6 lg:col-span-5">
+      <div class="card p-6">
+        <h2 class="t-h3"><%= L.instrumentation %></h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          <% measures.forEach(function (x) { %><li class="rounded-sm border border-line bg-graphite-100 px-2.5 py-1 font-mono text-xs text-navy"><%= x %></li><% }) %>
+        </ul>
+      </div>
+      <div class="card p-6">
+        <h2 class="t-h3"><%= L.services %></h2>
+        <ul class="mt-4 space-y-3">
+          <% ind.services.forEach(function (s) { %>
+            <li><a href="<%= svcHref(s) %>" class="arrow-link"><%= m.services.items[s].name %><%- icon('arrow-right', 'h-4 w-4') %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="bg-graphite-100 py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <h2 class="t-h2"><%= L.products %></h2>
+    <div class="mt-8"><%- include('../partials/product-grid', { ids: ind.products.filter((p) => productById(p)) }) %></div>
+    <% if (ind.solutions.length) { %>
+      <h2 class="t-h3 mt-14"><%= L.solutions %></h2>
+      <ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <% ind.solutions.forEach(function (s) { %>
+          <li><%- include('../partials/link-card', { href: to.solution(s), title: m.solutions.items[s].name, text: m.solutions.items[s].short }) %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/cta-band', { cta: { title: L.enquire, text: L.enquireText, href: to.contact({ type: 'application' }), cta: L.enquire } }) %>

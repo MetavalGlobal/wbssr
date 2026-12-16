@@ -1,0 +1,22 @@
+<%
+  /* locals: product (catalog object), compact(bool) */
+  const c = m.products.items[product.id]
+  const brand = brandById(product.brand)
+  const _compact = typeof compact !== 'undefined' && compact
+%>
+<article class="card card-hover group relative flex h-full flex-col overflow-hidden">
+  <div class="relative overflow-hidden border-b border-line bg-white <%= _compact ? 'aspect-[16/10]' : 'aspect-[4/3]' %>">
+    <% if (product.image) { %>
+      <%- include('image', { name: product.image, alt: '', fit: 'contain', cls: 'h-full w-full', imgCls: 'p-4', sizes: '(min-width:1024px) 25vw, 50vw' }) %>
+    <% } else { %>
+      <span class="graticule-light flex h-full w-full items-center justify-center text-navy-300"><%- icon('gauge', 'h-10 w-10') %></span>
+    <% } %>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-700"><%= m.categories[product.cat].name %></p>
+    <h3 class="t-h3 mt-2 text-lg sm:text-xl"><a href="<%= to.product(product.id) %>" class="after:absolute after:inset-0"><%= c.name %></a></h3>
+    <% if (!_compact) { %><p class="mt-2 line-clamp-3 text-[15px] text-ink-muted"><%= c.desc %></p><% } %>
+    <p class="mt-3 text-sm text-ink-muted"><span class="sr-only"><%= m.common.manufacturer %>: </span><%= brand.name %></p>
+    <span class="arrow-link mt-auto pt-4 text-[15px]" aria-hidden="true"><%= m.common.viewProduct %><%- icon('arrow-right', 'h-4 w-4') %></span>
+  </div>
+</article>

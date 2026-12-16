@@ -1,0 +1,19 @@
+<%
+  /* locals: crumbs = [[label, href?], ...] (Home is prepended); dark(bool) */
+  const trail = [[m.common.home, '/'], ...crumbs]
+  const _dark = typeof dark !== 'undefined' && dark
+%>
+<nav aria-label="<%= m.common.breadcrumb %>">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm <%= _dark ? 'text-white/70' : 'text-ink-muted' %>">
+    <% trail.forEach(function (c, i) { const label = c[0], href = c[1]; const last = i === trail.length - 1 %>
+      <li class="flex items-center gap-1.5">
+        <% if (i > 0) { %><%- icon('chevron-right', 'h-3.5 w-3.5 opacity-60') %><% } %>
+        <% if (href && !last) { %>
+          <a href="<%= href %>" class="hover:underline <%= _dark ? 'hover:text-white' : 'hover:text-navy' %>"><%= label %></a>
+        <% } else { %>
+          <span <%= last ? 'aria-current="page"' : '' %> class="<%= _dark ? 'text-white' : 'text-navy' %>"><%= label %></span>
+        <% } %>
+      </li>
+    <% }) %>
+  </ol>
+</nav>

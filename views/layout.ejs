@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="<%= head.lang %>" dir="<%= head.dir %>">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="public-site">
+  <%- include('partials/header') %>
+  <%- include('partials/festive-corners') %>
+  <main id="main" tabindex="-1" class="outline-none page-enter">
+    <%- include('pages/' + page) %>
+  </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/iso-certificate') %>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <script src="<%= assets.js %>" defer></script>
+</body>
+</html>

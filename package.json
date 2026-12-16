@@ -1,0 +1,46 @@
+{
+  "name": "wb-instruments-ssr",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "W&B Instruments website — server-rendered with Node, Express, EJS and Tailwind CSS. SEO-first rebuild of the React site.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "css:build": "tailwindcss -i ./src/styles/tailwind.css -o ./public/css/site.css --minify",
+    "css:watch": "tailwindcss -i ./src/styles/tailwind.css -o ./public/css/site.css --watch",
+    "dev": "concurrently -k -n css,server -c cyan,green \"npm:css:watch\" \"nodemon --watch server.js --watch app.js --watch routes --watch controllers --watch middleware --watch config --watch views --watch data --watch lib server.js\"",
+    "build": "npm run css:build && node scripts/build-assets.mjs",
+    "images": "node scripts/build-images.mjs",
+    "start": "node server.js",
+    "serve": "npm run build && node server.js"
+  },
+  "dependencies": {
+    "@editorjs/checklist": "^1.6.0",
+    "@editorjs/delimiter": "^1.4.2",
+    "@editorjs/editorjs": "^2.31.7",
+    "@editorjs/header": "^2.8.9",
+    "@editorjs/image": "^2.10.3",
+    "@editorjs/list": "^2.0.9",
+    "@editorjs/marker": "^1.4.0",
+    "@editorjs/quote": "^2.7.6",
+    "@editorjs/raw": "^2.5.1",
+    "@editorjs/table": "^2.4.6",
+    "compression": "^1.7.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.19.0",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "nodemon": "^3.1.9",
+    "postcss": "^8.5.33",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^3.4.15"
+  }
+}

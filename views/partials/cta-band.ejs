@@ -1,0 +1,13 @@
+<section class="on-light hero-light relative overflow-hidden text-white" aria-labelledby="cta-h">
+  <div class="container-page relative flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between lg:py-16">
+    <div class="max-w-2xl">
+      <h2 id="cta-h" class="t-h2 text-white"><%= (typeof cta !== 'undefined' && cta.title) || m.home.cta.title %></h2>
+      <p class="mt-3 text-lg text-white/80"><%= (typeof cta !== 'undefined' && cta.text) || m.home.cta.text %></p>
+    </div>
+    <div class="flex flex-wrap gap-3 md:pe-16">
+      <a href="<%= (typeof cta !== 'undefined' && cta.href) || to.contact() %>" class="btn-primary"><%= (typeof cta !== 'undefined' && cta.cta) || m.home.cta.primary %><%- icon('arrow-right', 'h-4 w-4') %></a>
+      <a href="<%= telHref(COMPANY.phone) %>" class="btn-outline"><%- icon('phone', 'h-4 w-4') %><%= fmt(m.home.cta.call, { phone: COMPANY.phone }) %></a>
+    </div>
+  </div>
+  <div class="thermal-strip"></div>
+</section>

@@ -1,0 +1,25 @@
+<%
+  /* locals: crumbs, title, eyebrow?, intro?, heroExtra?(raw html after intro),
+     asideName?(image), asideFit?, asideLabel?, asidePriority?, asideCaption? */
+  const hasAside = typeof asideName !== 'undefined' && asideName
+  const _extra = typeof heroExtra !== 'undefined' ? heroExtra : ''
+%>
+<header class="on-light hero-light relative overflow-hidden text-white">
+  <div class="container-page relative grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:py-16">
+    <div class="<%= hasAside ? 'lg:col-span-7' : 'lg:col-span-9' %>">
+      <%- include('breadcrumbs', { crumbs: crumbs, dark: true }) %>
+      <% if (typeof eyebrow !== 'undefined' && eyebrow) { %><p class="eyebrow mt-8"><%= eyebrow %></p><% } %>
+      <h1 class="t-h1 text-white <%= (typeof eyebrow !== 'undefined' && eyebrow) ? 'mt-3' : 'mt-8' %>"><%= title %></h1>
+      <% if (typeof intro !== 'undefined' && intro) { %><p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80"><%= intro %></p><% } %>
+      <%- _extra %>
+    </div>
+    <% if (hasAside) { %>
+      <div class="lg:col-span-5 lg:ps-6">
+        <% if (typeof asideCaption !== 'undefined' && asideCaption) { %><figure class="flex flex-col gap-2"><% } %>
+        <%- include('image', { name: asideName, alt: (typeof asideAlt !== 'undefined' ? asideAlt : ''), cls: 'aspect-[4/3] rounded-md', fit: (typeof asideFit !== 'undefined' ? asideFit : 'contain'), label: (typeof asideLabel !== 'undefined' ? asideLabel : false), priority: (typeof asidePriority !== 'undefined' ? asidePriority : false), imgCls: (typeof asideImgCls !== 'undefined' ? asideImgCls : ''), sizes: '(min-width:1024px) 40vw, 100vw' }) %>
+        <% if (typeof asideCaption !== 'undefined' && asideCaption) { %><figcaption class="text-sm text-white/60"><%= asideCaption %></figcaption></figure><% } %>
+      </div>
+    <% } %>
+  </div>
+  <%- include('colour-blocks') %>
+</header>

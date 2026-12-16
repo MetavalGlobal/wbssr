@@ -1,0 +1,60 @@
+<%
+  const c = (m.news.items && m.news.items[n.id]) ? m.news.items[n.id] : {
+    title: n.title || 'News Update',
+    excerpt: n.excerpt || '',
+    body: []
+  }
+  const title = n.title || c.title
+  const excerpt = n.excerpt || c.excerpt
+  const picName = n.image || CATEGORY_IMAGE[n.category] || 'calibration-lab'
+  const categoryLabel = (m.news.categories && m.news.categories[n.category]) || n.category || 'Announcement'
+  const itemDate = n.date || (n.event_date ? (n.event_date instanceof Date ? n.event_date.toISOString().slice(0, 10) : String(n.event_date)) : null)
+  const author = n.author || 'W&B Instruments'
+
+  let meta = '<div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-sm text-white/80">'
+  meta += itemDate ? '<time datetime="' + itemDate + '">' + formatDate(itemDate, localeDef.intl) + '</time>' : '<span>' + m.common.dateTbc + '</span>'
+  if (author) meta += '<span>· ' + fmt(m.news.by, { author: author }) + '</span>'
+  meta += '</div>'
+
+  const moreList = (typeof more !== 'undefined' && more && more.length) ? more : []
+%>
+<%- include('../partials/page-hero', { crumbs: [[m.news.title, to.news()], [title]], eyebrow: categoryLabel, title: title, intro: excerpt, heroExtra: meta }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <article class="container-page mx-auto max-w-3xl">
+    <%- include('../partials/image', { name: picName, alt: title, cls: 'mb-10 aspect-[16/9] w-full rounded-xl overflow-hidden shadow-sm', sizes: '(min-width:768px) 768px, 100vw', label: true }) %>
+    
+    <div class="rich-content text-lg leading-relaxed text-ink">
+      <% if (n.content) { %>
+        <%- renderRichContent(n.content) %>
+      <% } else if (c.body && c.body.length) { %>
+        <% c.body.forEach(function (p) { %><p class="text-ink-muted leading-relaxed my-4"><%= p %></p><% }) %>
+      <% } %>
+    </div>
+
+    <% if (n.source) { %>
+      <p class="mt-10 border-t border-line pt-6 text-sm text-ink-muted">
+        <%= m.news.publishedOn %>: <a href="<%= n.source %>" target="_blank" rel="noopener noreferrer" class="link text-signal-700 hover:underline">wandbinstruments.com.au</a>
+      </p>
+    <% } %>
+
+    <div class="mt-12 border-t border-line pt-8">
+      <a href="<%= to.news() %>" class="arrow-link text-signal-700 font-semibold inline-flex items-center gap-2">
+        <%- icon('chevron-right', 'h-4 w-4 rotate-180') %><%= m.news.title %>
+      </a>
+    </div>
+  </article>
+</section>
+
+<% if (moreList.length) { %>
+  <section class="bg-graphite-100 py-14 sm:py-16 lg:py-20">
+    <div class="container-page">
+      <h2 class="t-h2 font-bold text-navy"><%= m.news.more %></h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        <% moreList.forEach(function (x) { %><li><%- include('../partials/news-card', { item: x }) %></li><% }) %>
+      </ul>
+    </div>
+  </section>
+<% } %>
+
+<%- include('../partials/cta-band') %>

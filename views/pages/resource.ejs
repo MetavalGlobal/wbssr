@@ -1,0 +1,59 @@
+<%
+  const c = m.resources.items[id]
+%>
+<%- include('../partials/page-hero', { crumbs: [[m.resources.title, to.resources()], [c.name]], eyebrow: m.resources.title, title: c.name, intro: c.intro }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <% if (id === 'documentation') { %>
+      <h2 class="t-h2"><%= m.resources.manufacturerDocs %></h2>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <% BRANDS.forEach(function (b) { %>
+          <li class="card p-6">
+            <p class="font-semibold text-navy"><%= b.name %></p>
+            <p class="mt-1 text-sm text-ink-muted"><%= m.brands[b.id].where %></p>
+            <a href="<%= b.url %>" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 font-semibold text-blue"><%= new URL(b.url).host.replace('www.', '') %><%- icon('arrow-up-right', 'h-4 w-4') %><span class="sr-only"> <%= m.common.opensNewTab %></span></a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else if (id === 'datasheets') { %>
+      <div class="relative overflow-x-auto rounded-md border border-line">
+        <table class="w-full min-w-[560px] text-start text-[15px]">
+          <thead class="bg-graphite-100 text-sm text-navy">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-start font-semibold"><%= m.common.category %></th>
+              <th scope="col" class="px-4 py-3 text-start font-semibold"><%= m.products.labels.datasheet %></th>
+              <th scope="col" class="px-4 py-3 text-start font-semibold"><%= m.common.manufacturer %></th>
+              <th scope="col" class="px-4 py-3"><span class="sr-only"><%= m.resources.request %></span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <% PRODUCTS.forEach(function (p) { %>
+              <tr>
+                <td class="px-4 py-3 text-ink-muted"><%= m.categories[p.cat].name %></td>
+                <td class="px-4 py-3"><a href="<%= to.product(p.id) %>" class="link"><%= m.products.items[p.id].name %></a></td>
+                <td class="px-4 py-3 text-ink-muted"><%= brandById(p.brand).name %></td>
+                <td class="px-4 py-3 text-end"><a href="<%= to.contact({ type: 'datasheet', subject: 'product:' + p.id }) %>" class="inline-flex items-center gap-1.5 font-semibold text-blue"><%- icon('arrow-up-right', 'h-4 w-4') %><%= m.products.labels.requestDatasheet %></a></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else if (id === 'insights') { %>
+      <h2 class="t-h2"><%= m.resources.glossaryTitle %></h2>
+      <dl class="mt-8 grid gap-5 md:grid-cols-2">
+        <% m.resources.glossary.forEach(function (g) { %>
+          <div class="card p-6"><dt class="font-display text-xl font-semibold text-navy"><%= g.t %></dt><dd class="mt-2 text-ink-muted"><%= g.d %></dd></div>
+        <% }) %>
+      </dl>
+    <% } else if (id === 'articles') { %>
+      <div class="max-w-2xl rounded-md border border-line bg-graphite-100 p-8 text-ink-muted">
+        <p class="font-medium text-navy text-lg">Application Notes &amp; Technical Insights</p>
+        <p class="mt-2">Our engineers regularly publish application notes and technical articles covering temperature measurement, signal conditioning, and calibration practices. For specific application assistance or documentation, please contact our technical team.</p>
+        <a href="<%= to.contact({ type: 'technical' }) %>" class="btn-primary mt-6 inline-flex"><%= m.footer.connect.technical %><%- icon('arrow-right', 'h-4 w-4') %></a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/cta-band') %>

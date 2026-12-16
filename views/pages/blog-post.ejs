@@ -1,0 +1,59 @@
+<%
+  const title = post.title
+  const excerpt = post.excerpt || ''
+  const picName = post.image || 'pipes'
+  const categoryLabel = (typeof categoryLabels !== 'undefined' && categoryLabels[post.category]) || post.category || 'Guides'
+  const itemDate = post.created_at ? (post.created_at instanceof Date ? post.created_at.toISOString().slice(0, 10) : String(post.created_at).slice(0, 10)) : ''
+  const author = post.author || 'Technical Team'
+  const readTime = post.reading_time || '5 min read'
+
+  let meta = '<div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-sm text-white/80">'
+  if (itemDate) meta += '<time datetime="' + itemDate + '">' + formatDate(itemDate, localeDef.intl) + '</time>'
+  if (author) meta += '<span>· By ' + author + '</span>'
+  meta += '<span>· ' + readTime + '</span>'
+  meta += '</div>'
+
+  const relatedList = typeof related !== 'undefined' ? related : []
+%>
+<%- include('../partials/page-hero', { crumbs: [['Technical Blog', '/blog'], [title]], eyebrow: categoryLabel, title: title, intro: excerpt, heroExtra: meta }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <article class="container-page mx-auto max-w-3xl">
+    <%- include('../partials/image', { name: picName, alt: title, cls: 'mb-10 aspect-[16/9] w-full rounded-xl overflow-hidden shadow-sm', sizes: '(min-width:768px) 768px, 100vw', label: true }) %>
+    
+    <div class="rich-content text-lg leading-relaxed text-ink">
+      <% if (post.content) { %>
+        <%- renderRichContent(post.content) %>
+      <% } %>
+    </div>
+
+    <div class="mt-12 rounded-xl border border-line bg-graphite-100 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-semibold text-navy">Need application-specific guidance?</p>
+        <p class="text-sm text-ink-muted mt-1">Our engineering team in Victoria is available to discuss custom sensors and calibration requirements.</p>
+      </div>
+      <a href="/contact" class="btn btn-primary whitespace-nowrap">Contact Specialists</a>
+    </div>
+
+    <div class="mt-10 border-t border-line pt-8">
+      <a href="/blog" class="arrow-link text-signal-700 font-semibold inline-flex items-center gap-2">
+        <%- icon('chevron-right', 'h-4 w-4 rotate-180') %>Back to Technical Blog
+      </a>
+    </div>
+  </article>
+</section>
+
+<% if (relatedList.length) { %>
+  <section class="bg-graphite-100 py-14 sm:py-16 lg:py-20">
+    <div class="container-page">
+      <h2 class="t-h2 font-bold text-navy">Related Articles & Guides</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        <% relatedList.forEach(function (x) { %>
+          <li><%- include('../partials/blog-card', { item: x, categoryLabels: categoryLabels }) %></li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+<% } %>
+
+<%- include('../partials/cta-band') %>

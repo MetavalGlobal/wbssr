@@ -1,0 +1,154 @@
+<%
+  const A = m.about
+  const toc = [
+    ['who-we-are', A.sections.whoWeAre],
+    ['story', A.sections.story],
+    ['philosophy', A.sections.philosophy],
+    ['leadership', A.sections.leadership],
+    ['product-range', A.sections.productRange],
+    ['industries', A.sections.industries],
+    ['why', A.sections.why],
+  ]
+  const categoryHref = {
+    instrumentation: to.products(),
+    valves: to.business('valves'),
+    flow: to.business('flow'),
+    calibration: to.solution('calibration-testing'),
+  }
+%>
+<%- include('../partials/page-hero', { crumbs: [[m.nav.about]], title: A.title, intro: A.intro }) %>
+
+<div class="container-page grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
+  <nav aria-label="<%= m.common.onThisPage %>" class="hidden lg:col-span-3 lg:block">
+    <div class="sticky top-[calc(var(--header-h)+24px)]">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted"><%= m.common.onThisPage %></p>
+      <ol class="mt-4 space-y-1 border-l border-line text-[15px]">
+        <% toc.forEach(function (t) { %><li><a href="#<%= t[0] %>" class="-ms-px block border-s-2 border-transparent py-1 ps-4 text-ink-muted hover:border-signal hover:text-navy"><%= t[1] %></a></li><% }) %>
+      </ol>
+    </div>
+  </nav>
+
+  <div class="space-y-16 lg:col-span-9">
+    <!-- 1. Who We Are -->
+    <section id="who-we-are" class="scroll-mt-40">
+      <h2 class="t-h2"><%= A.sections.whoWeAre %></h2>
+      <div class="mt-5 max-w-[68ch] space-y-4 text-lg leading-relaxed text-ink-muted">
+        <% (A.whoWeAre || []).forEach(function (p) { %><p><%= p %></p><% }) %>
+      </div>
+    </section>
+
+    <!-- 2. Our Story -->
+    <div id="history" class="scroll-mt-40">
+      <section id="story" class="scroll-mt-40">
+        <h2 class="t-h2"><%= A.sections.story %></h2>
+        <div class="mt-5 max-w-[68ch] space-y-4 text-lg leading-relaxed text-ink-muted">
+          <% (A.story || []).forEach(function (p) { %><p><%= p %></p><% }) %>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Our Philosophy – Measured. Calibrated. Trusted. -->
+    <div id="purpose" class="scroll-mt-40">
+      <section id="philosophy" class="scroll-mt-40">
+        <h2 class="t-h2"><%= A.sections.philosophy %></h2>
+        <ul class="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <% (A.values || []).forEach(function (v) { %>
+            <li class="bg-white p-5">
+              <span class="font-display text-xl font-semibold text-navy"><%= v.h %></span>
+              <p class="mt-2 text-[15px] leading-relaxed text-ink-muted"><%= v.p %></p>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    </div>
+
+    <!-- 4. Leadership -->
+    <section id="leadership" class="scroll-mt-40 grid items-center gap-6 md:grid-cols-[1fr_220px] lg:gap-8">
+      <div>
+        <h2 class="t-h2"><%= A.sections.leadership %></h2>
+        <div class="mt-4 space-y-4 text-lg leading-relaxed text-ink-muted">
+          <% (A.leadership.paragraphs || []).forEach(function (p) { %><p><%= p %></p><% }) %>
+        </div>
+      </div>
+      <figure class="card w-full max-w-[220px] justify-self-start overflow-hidden md:justify-self-end">
+        <% if (IMAGES['ansh-chandhok']) { %>
+          <%- include('../partials/image', { name: 'ansh-chandhok', alt: A.leadership.imageAlt, fit: 'cover', cls: 'aspect-[4/5] w-full bg-white', imgCls: 'object-top' }) %>
+        <% } else { %>
+          <div class="graticule-light flex aspect-[4/5] w-full flex-col items-center justify-center p-6 text-center" role="img" aria-label="<%= A.leadership.imageAlt %>">
+            <span class="flex h-20 w-20 items-center justify-center rounded-full border border-navy/20 bg-white font-display text-2xl font-semibold text-navy">AC</span>
+          </div>
+        <% } %>
+        <figcaption class="flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3">
+          <div class="min-w-0">
+            <p class="truncate font-semibold text-navy"><%= A.leadership.name %></p>
+            <p class="text-xs text-ink-muted"><%= A.leadership.role %></p>
+          </div>
+          <% if (A.leadership.linkedin) { %>
+            <a
+              href="<%= A.leadership.linkedin %>"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="<%= A.leadership.name %> on LinkedIn"
+              title="LinkedIn"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-graphite-100 text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+          <% } %>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. Our Product Range -->
+    <div id="partners" class="scroll-mt-40">
+      <section id="product-range" class="scroll-mt-40">
+        <h2 class="t-h2"><%= A.sections.productRange %></h2>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          <% (A.productRange.items || []).forEach(function (item) { const href = categoryHref[item.id] || to.products() %>
+            <a href="<%= href %>" class="card card-hover group flex flex-col p-6">
+              <h3 class="t-h3 text-navy group-hover:text-blue"><%= item.name %></h3>
+              <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-ink-muted"><%= item.desc %></p>
+              <span class="arrow-link mt-4 text-sm"><%= m.common.explore %><%- icon('arrow-right', 'h-4 w-4') %></span>
+            </a>
+          <% }) %>
+        </div>
+        <p class="mt-6 text-base font-medium text-navy"><%= A.productRange.note %></p>
+      </section>
+    </div>
+
+    <!-- 6. Industries We Serve -->
+    <section id="industries" class="scroll-mt-40">
+      <h2 class="t-h2"><%= A.sections.industries %></h2>
+      <ul class="mt-6 flex flex-wrap gap-2.5">
+        <% (A.industriesList || []).forEach(function (ind) { %>
+          <li class="rounded-sm border border-line bg-graphite-100 px-3.5 py-2 text-[15px] font-medium text-navy"><%= ind %></li>
+        <% }) %>
+      </ul>
+      <p class="mt-6 text-base text-ink-muted"><%= A.industriesNote %></p>
+    </section>
+
+    <!-- 7. Why Choose W&B Instruments -->
+    <section id="why" class="scroll-mt-40">
+      <h2 class="t-h2"><%= A.sections.why %></h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        <% (A.why || []).forEach(function (w) { %>
+          <li class="card p-5">
+            <p class="flex items-start gap-2.5 font-semibold text-navy">
+              <%- icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-signal-700') %>
+              <% if (w.h.includes('ISO 9001:2015')) { %>
+                <a href="<%= COMPANY.isoCertificateUrl %>" data-open-iso-cert class="link"><%= w.h %></a>
+              <% } else { %>
+                <span><%= w.h %></span>
+              <% } %>
+            </p>
+            <% if (w.p) { %><p class="mt-2 ps-7 text-[15px] leading-relaxed text-ink-muted"><%= w.p %></p><% } %>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<%- include('../partials/cta-band', { cta: { cta: A.ctaLabel, href: to.contact() } }) %>

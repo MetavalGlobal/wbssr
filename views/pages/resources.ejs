@@ -1,0 +1,14 @@
+<%- include('../partials/page-hero', { crumbs: [[m.resources.title]], title: m.resources.title, intro: m.resources.intro }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <% RESOURCES.forEach(function (r) { const c = m.resources.items[r] %>
+        <li><%- include('../partials/link-card', { href: to.resource(r), title: c.name, text: c.short }) %></li>
+      <% }) %>
+      <li><%- include('../partials/link-card', { href: to.news(), title: m.nav.news, text: m.news.intro }) %></li>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/cta-band') %>

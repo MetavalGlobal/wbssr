@@ -1,0 +1,59 @@
+<%
+  const certUrl = COMPANY.isoCertificateUrl || '/assets/docs/ISO9001-CERT.pdf'
+%>
+<div
+  id="iso-certificate-modal"
+  data-iso-modal
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="iso-modal-title"
+  aria-hidden="true"
+  class="fixed inset-0 z-[80] hidden items-center justify-center bg-[#091224]/70 p-3 backdrop-blur-sm sm:p-6"
+>
+  <div class="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-line bg-white shadow-2xl">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-graphite-100 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3.5">
+        <%- include('image', { name: 'bsi-iso9001-fs604761', alt: m.about.certificateAlt, fit: 'contain', cls: 'h-11 w-16 shrink-0 rounded-sm border border-line bg-white p-1' }) %>
+        <div>
+          <h2 id="iso-modal-title" class="font-display text-lg font-semibold text-navy sm:text-xl"><%= COMPANY.iso.standard %> · <%= COMPANY.iso.certificate %></h2>
+          <p class="text-xs text-ink-muted sm:text-sm"><%= COMPANY.legalName %></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="<%= certUrl %>"
+          download="WB-Instruments-ISO9001-2015-FS604761.pdf"
+          class="btn-primary min-h-[38px] px-3.5 py-1.5 text-sm"
+        >
+          <span>Download PDF</span>
+          <%- icon('arrow-right', 'h-4 w-4 rotate-90') %>
+        </a>
+        <a
+          href="<%= certUrl %>"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline min-h-[38px] px-3.5 py-1.5 text-sm"
+        >
+          <span>Open</span>
+          <%- icon('arrow-up-right', 'h-4 w-4') %>
+        </a>
+        <button
+          type="button"
+          data-iso-close
+          aria-label="Close ISO certificate viewer"
+          class="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-navy transition-colors hover:border-navy-300 hover:bg-navy-100"
+        >
+          <%- icon('x', 'h-4 w-4') %>
+        </button>
+      </div>
+    </div>
+    <div class="bg-graphite-100 p-2 sm:p-4">
+      <iframe
+        data-iso-frame
+        data-src="<%= certUrl %>#view=FitH"
+        title="<%= COMPANY.iso.standard %> Certificate <%= COMPANY.iso.certificate %>"
+        class="h-[72vh] w-full rounded border border-line bg-white"
+      ></iframe>
+    </div>
+  </div>
+</div>

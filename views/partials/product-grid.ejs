@@ -1,0 +1,10 @@
+<%
+  /* locals: ids (array of product ids), compact(bool) */
+  const _compact = typeof compact !== 'undefined' && compact
+  const _items = ids.map((id) => productById(id)).filter(Boolean)
+%>
+<ul class="grid gap-5 sm:grid-cols-2 <%= _compact ? 'lg:grid-cols-4' : 'lg:grid-cols-3 xl:grid-cols-4' %>">
+  <% _items.forEach(function (p) { %>
+    <li><%- include('product-card', { product: p, compact: _compact }) %></li>
+  <% }) %>
+</ul>

@@ -1,0 +1,98 @@
+<%
+  const c = m.businesses.items[b.id]
+  const L = m.businesses.labels
+  const host = new URL(b.source).host.replace(/^www\./, '')
+  const enquire = to.contact({ type: 'business', subject: 'business:' + b.id })
+  const INSTRUMENTS = { forging: ['ir-metal'], casting: ['ir-metal', 'ir-temperature'], flow: ['digital-displays', 'signal-conditioners'], valves: ['pressure-measurement'] }
+  const related = INSTRUMENTS[b.id] || []
+  const heroBtns = '<div class="mt-8 flex flex-wrap gap-3">'
+    + '<a href="' + enquire + '" class="btn-primary">' + fmt(L.enquire, { name: c.name }) + icon('arrow-right', 'h-4 w-4') + '</a>'
+    + '<a href="' + b.source + '" target="_blank" rel="noopener noreferrer" class="btn-outline">' + host + icon('arrow-up-right', 'h-4 w-4') + '</a>'
+    + '</div>'
+%>
+<%- include('../partials/page-hero', {
+  crumbs: [[m.businesses.title, to.businesses()], [c.name]],
+  eyebrow: m.businesses.title, title: c.name, intro: c.short, heroExtra: heroBtns,
+  asideName: b.image, asideAlt: c.name, asidePriority: true, asideFit: 'cover', asideCaption: m.businesses.imageNote
+}) %>
+
+<div class="container-page pt-10">
+  <div class="notice"><%= fmt(m.businesses.sourceNote, { source: host }) %></div>
+</div>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2 class="t-h2"><%= L.overview %></h2>
+      <p class="mt-4 text-lg text-ink-muted"><%= c.overview %></p>
+      <h2 class="t-h3 mt-10"><%= L.products %></h2>
+      <ul class="mt-4 space-y-2.5">
+        <% c.products.forEach(function (x) { %><li class="flex gap-3"><%- icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-signal-700') %><span><%= x %></span></li><% }) %>
+      </ul>
+    </div>
+    <div class="space-y-6 lg:col-span-5">
+      <section class="card p-6 sm:p-7">
+        <h2 class="t-h3"><%= L.process %></h2>
+        <ol class="mt-4 space-y-3">
+          <% c.process.forEach(function (p, i) { %>
+            <li class="flex items-center gap-3"><span class="reading flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-navy text-xs text-signal"><%= String(i + 1).padStart(2, '0') %></span><span class="font-medium text-navy"><%= p %></span></li>
+          <% }) %>
+        </ol>
+        <p class="mt-4 text-[15px] text-ink-muted"><%= c.processNote %></p>
+      </section>
+      <% if (c.materials.length) { %>
+        <section class="card p-6 sm:p-7">
+          <h2 class="t-h3"><%= L.materials %></h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <% c.materials.forEach(function (x) { %><li class="rounded-sm border border-line bg-graphite-100 px-2.5 py-1 font-mono text-xs text-navy"><%= x %></li><% }) %>
+          </ul>
+        </section>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="bg-graphite-100 py-14 sm:py-16 lg:py-20">
+  <div class="container-page grid gap-6 lg:grid-cols-3">
+    <section class="card p-6 sm:p-7">
+      <h2 class="t-h3"><%= L.quality %></h2>
+      <ul class="mt-4 space-y-2.5">
+        <% c.quality.forEach(function (x) { %><li class="flex gap-3"><%- icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-signal-700') %><span><%= x %></span></li><% }) %>
+      </ul>
+    </section>
+    <section class="card p-6 sm:p-7">
+      <h2 class="t-h3"><%= L.certifications %></h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        <% c.certifications.forEach(function (x) { %><li class="tag-neutral"><%= x %></li><% }) %>
+      </ul>
+      <p class="mt-4 text-sm text-ink-muted"><%= m.common.source %>: <a href="<%= b.source %>" target="_blank" rel="noopener noreferrer" class="link"><%= host %></a></p>
+    </section>
+    <section class="card p-6 sm:p-7">
+      <h2 class="t-h3"><%= L.applications %></h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        <% c.applications.forEach(function (x) { %><li class="rounded-full border border-line bg-white px-3 py-1 text-sm"><%= x %></li><% }) %>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page">
+    <h2 class="t-h2"><%= L.related %></h2>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <% b.related.forEach(function (r) { const rc = m.businesses.items[r] %>
+        <li><%- include('../partials/link-card', { href: to.business(r), title: rc.name, text: rc.short, eyebrow: m.businesses.title }) %></li>
+      <% }) %>
+    </ul>
+    <% if (related.length) { %>
+      <h3 class="t-h3 mt-12"><%= L.relatedInstruments %></h3>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        <% related.forEach(function (pid) { %>
+          <li><a href="<%= to.product(pid) %>" class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy hover:border-navy-300"><%= m.products.items[pid].name %><%- icon('arrow-right', 'h-4 w-4') %></a></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/cta-band', { cta: { title: fmt(L.enquire, { name: c.name }), text: L.enquireText, cta: fmt(L.enquire, { name: c.name }), href: enquire } }) %>

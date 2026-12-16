@@ -1,0 +1,18 @@
+<%
+  /* locals: kind ('enquiry'|'careers'), ref, backHref */
+  const sentText = kind === 'careers' ? m.careers.form.sent : fmt(m.form.sentText, { ref: ref })
+%>
+<%- include('../partials/page-hero', { crumbs: [[kind === 'careers' ? m.careers.title : m.contact.title, backHref], [m.form.sentTitle]], title: m.form.sentTitle }) %>
+
+<section class="bg-white py-14 sm:py-16 lg:py-20">
+  <div class="container-page mx-auto max-w-2xl">
+    <div class="rounded-md border border-signal-300 bg-signal-100 p-6">
+      <p class="flex items-center gap-2 font-display text-2xl font-semibold text-navy"><%- icon('check', 'h-6 w-6 text-signal-700') %><%= m.form.sentTitle %></p>
+      <p class="mt-2 text-ink"><%= sentText %></p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="<%= backHref %>" class="btn-outline"><%= m.form.another %></a>
+        <a href="/" class="btn-navy"><%= m.common.home %></a>
+      </div>
+    </div>
+  </div>
+</section>

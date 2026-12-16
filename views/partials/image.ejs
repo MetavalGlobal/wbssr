@@ -1,0 +1,19 @@
+<%
+  /* locals: name, alt, cls, imgCls, sizes, fit('cover'|'contain'), label(bool), priority(bool), noBg(bool) */
+  const _i = img(name)
+  const _fit = (typeof fit !== 'undefined' && fit) || 'cover'
+  const _sizes = (typeof sizes !== 'undefined' && sizes) || '100vw'
+  const _cls = (typeof cls !== 'undefined' && cls) || ''
+  const _imgCls = (typeof imgCls !== 'undefined' && imgCls) || ''
+  const _priority = typeof priority !== 'undefined' && priority
+  const _noBg = typeof noBg !== 'undefined' && noBg
+  const _label = (typeof label !== 'undefined' && label) && (_i.isRender ? m.common.studioRender : _i.isPhoto ? m.common.exampleImage : null)
+%>
+<% if (!_i.url) { %>
+  <span class="graticule-light relative flex items-center justify-center text-navy-300 <%= _cls %>" role="img" aria-label="<%= alt %>"><%- icon('gauge', 'h-10 w-10') %></span>
+<% } else { %>
+  <span class="relative block <%= _noBg ? 'overflow-visible' : 'overflow-hidden' %> <%= (_i.isPhoto && !_noBg) ? 'is-photo' : '' %> <%= _i.isBrandLogo ? 'brand-logo' : '' %> <%= _cls %>">
+    <img src="<%= _i.url %>" <% if (_i.srcset) { %>srcset="<%= _i.srcset %>" <% } %>sizes="<%= _sizes %>" <% if (_i.w) { %>width="<%= _i.w %>" height="<%= _i.h %>"<% } %> alt="<%= alt %>" loading="<%= _priority ? 'eager' : 'lazy' %>" decoding="<%= _priority ? 'sync' : 'async' %>" <% if (_priority) { %>fetchpriority="high"<% } %> class="block h-full w-full <%= _fit === 'cover' ? 'object-cover' : 'object-contain' %> <%= _imgCls %>" />
+    <% if (_label) { %><span class="absolute bottom-2 left-2 rounded-sm bg-navy-900/75 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white"><%= _label %></span><% } %>
+  </span>
+<% } %>

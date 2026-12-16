@@ -1,0 +1,21 @@
+<%
+  /* locals: tone ('dark'|'light'), size ('sm'|'lg') */
+  const _tone = (typeof tone !== 'undefined' && tone) || 'dark'
+  const _lg = (typeof size !== 'undefined' && size) === 'lg'
+  const sumCls = _tone === 'dark' ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy-100'
+%>
+<details class="relative" data-select>
+  <summary class="flex min-h-[40px] cursor-pointer list-none items-center gap-1.5 rounded px-2 py-1.5 <%= _lg ? 'font-display text-xl font-semibold' : 'text-[15px]' %> <%= sumCls %>">
+    <% if (!_lg) { %><%- icon('map-pin', 'h-4 w-4') %><% } %>
+    <span><span class="sr-only"><%= m.header.country %>: </span><%= m.regions[region] %></span>
+    <%- icon('chevron-down', 'h-4 w-4') %>
+  </summary>
+  <div role="menu" aria-label="<%= m.header.countryChange %>" class="absolute start-0 top-full z-50 mt-2 w-56 rounded-md border border-line bg-white p-1.5 text-ink shadow-panel">
+    <% REGIONS.forEach(function (r) { %>
+      <a href="/region/<%= r.code %>?next=<%= regionNext %>" <%= r.code === region ? 'aria-current="true"' : '' %> class="flex items-center gap-2 rounded px-3 py-2 text-start text-[15px] hover:bg-graphite-100 <%= r.code === region ? 'font-semibold text-navy' : 'text-ink' %>">
+        <span class="<%= r.code === region ? 'text-signal-700' : 'invisible' %>"><%- icon('check', 'h-4 w-4') %></span>
+        <span><%= m.regions[r.code] %></span>
+      </a>
+    <% }) %>
+  </div>
+</details>

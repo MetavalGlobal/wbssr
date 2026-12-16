@@ -1,0 +1,89 @@
+<%
+  /* locals: values (current field values), errors (field -> message) */
+  const v = values || {}
+  const e = errors || {}
+  const TYPES = ['product', 'quote', 'technical', 'application', 'calibration', 'datasheet', 'business', 'general']
+  const groups = [
+    { group: m.form.groups.services, items: SERVICES.map((s) => ['service:' + s.id, m.services.items[s.id].name]) },
+    { group: m.form.groups.solutions, items: SOLUTIONS.map((s) => ['solution:' + s.id, m.solutions.items[s.id].name]) },
+    { group: m.form.groups.products, items: PRODUCTS.map((p) => ['product:' + p.id, m.products.items[p.id].name]) },
+    { group: m.form.groups.businesses, items: BUSINESSES.map((b) => ['business:' + b.id, m.businesses.items[b.id].name]) },
+  ]
+  const labels = { name: m.form.fullName, company: m.form.company, email: m.form.email, phone: m.form.phone, type: m.form.enquiryType, message: m.form.message, consent: m.form.consentLink, turnstile: 'Security verification' }
+  const errKeys = Object.keys(e)
+%>
+<form method="post" action="<%= lp('/contact') %>" novalidate class="relative space-y-6" data-enquiry-form>
+  <% if (errKeys.length) { %>
+    <div role="alert" tabindex="-1" class="rounded border-s-[3px] border-ember-700 bg-ember-100 p-4 text-[15px]" data-error-summary>
+      <p class="font-semibold text-ember-900"><%= errKeys.length === 1 ? m.form.summaryOne : fmt(m.form.summary, { n: errKeys.length }) %></p>
+      <ul class="mt-2 list-disc space-y-1 ps-5">
+        <% errKeys.forEach(function (k) { %><li><a href="#f-<%= k %>" class="text-ember-900 underline"><%= labels[k] || k %>: <%= e[k] %></a></li><% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="f-name" class="field-label"><%= m.form.fullName %> <span class="text-ember-700" aria-hidden="true">*</span><span class="sr-only"> (<%= m.common.required %>)</span></label>
+      <input id="f-name" name="name" class="field" autocomplete="name" value="<%= v.name || '' %>" maxlength="140" <%= e.name ? 'aria-invalid="true" aria-describedby="f-name-err"' : '' %> />
+      <% if (e.name) { %><p id="f-name-err" class="field-error"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.name %></p><% } %>
+    </div>
+    <div>
+      <label for="f-company" class="field-label"><%= m.form.company %> <span class="font-normal text-ink-muted">(<%= m.common.optional %>)</span></label>
+      <input id="f-company" name="company" class="field" autocomplete="organization" value="<%= v.company || '' %>" maxlength="180" />
+    </div>
+    <div>
+      <label for="f-email" class="field-label"><%= m.form.email %> <span class="text-ember-700" aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" class="field" autocomplete="email" value="<%= v.email || '' %>" maxlength="220" <%= e.email ? 'aria-invalid="true" aria-describedby="f-email-err"' : '' %> />
+      <% if (e.email) { %><p id="f-email-err" class="field-error"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.email %></p><% } %>
+    </div>
+    <div>
+      <label for="f-phone" class="field-label"><%= m.form.phone %> <span class="font-normal text-ink-muted">(<%= m.common.optional %>)</span></label>
+      <input id="f-phone" name="phone" type="tel" class="field" autocomplete="tel" value="<%= v.phone || '' %>" maxlength="30" <%= e.phone ? 'aria-invalid="true" aria-describedby="f-phone-err"' : '' %> />
+      <% if (e.phone) { %><p id="f-phone-err" class="field-error"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.phone %></p><% } %>
+    </div>
+    <div>
+      <label for="f-type" class="field-label"><%= m.form.enquiryType %> <span class="text-ember-700" aria-hidden="true">*</span></label>
+      <select id="f-type" name="type" class="field" <%= e.type ? 'aria-invalid="true" aria-describedby="f-type-err"' : '' %>>
+        <option value=""><%= m.form.choose %></option>
+        <% TYPES.forEach(function (t) { %><option value="<%= t %>" <%= v.type === t ? 'selected' : '' %>><%= m.form.types[t] %></option><% }) %>
+      </select>
+      <% if (e.type) { %><p id="f-type-err" class="field-error"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.type %></p><% } %>
+    </div>
+    <div>
+      <label for="f-subject" class="field-label"><%= m.form.productService %> <span class="font-normal text-ink-muted">(<%= m.common.optional %>)</span></label>
+      <select id="f-subject" name="subject" class="field">
+        <option value=""><%= m.form.notSure %></option>
+        <% groups.forEach(function (g) { %>
+          <optgroup label="<%= g.group %>">
+            <% g.items.forEach(function (it) { %><option value="<%= it[0] %>" <%= v.subject === it[0] ? 'selected' : '' %>><%= it[1] %></option><% }) %>
+          </optgroup>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="f-message" class="field-label"><%= m.form.message %> <span class="text-ember-700" aria-hidden="true">*</span></label>
+    <textarea id="f-message" name="message" rows="6" class="field resize-y" maxlength="5200" <%= e.message ? 'aria-invalid="true" aria-describedby="f-message-err"' : '' %>><%= v.message || '' %></textarea>
+    <% if (e.message) { %><p id="f-message-err" class="field-error"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.message %></p><% } %>
+  </div>
+
+  <div>
+    <div class="flex items-start gap-3">
+      <input id="f-consent" name="consent" type="checkbox" value="true" <%= v.consent ? 'checked' : '' %> class="mt-1 h-5 w-5 shrink-0 rounded-sm border-graphite-300 accent-blue" <%= e.consent ? 'aria-invalid="true" aria-describedby="f-consent-err"' : '' %> />
+      <label for="f-consent" class="text-[15px] text-ink"><%= m.form.consent.replace('{privacy}', '') %><a href="<%= to.legal('privacy') %>" class="link" target="_blank"><%= m.form.consentLink %></a>.<span class="text-ember-700" aria-hidden="true"> *</span></label>
+    </div>
+    <% if (e.consent) { %><p id="f-consent-err" class="field-error ms-8"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.consent %></p><% } %>
+  </div>
+
+  <%# Cloudflare Turnstile bot protection %>
+  <div class="pt-2" id="f-turnstile">
+    <div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>" data-theme="auto"></div>
+    <% if (e.turnstile) { %><p id="f-turnstile-err" class="field-error"><%- icon('x', 'mt-0.5 h-4 w-4 shrink-0') %><%= e.turnstile %></p><% } %>
+  </div>
+
+  <div aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input tabindex="-1" autocomplete="off" name="website" value="" /></label></div>
+
+  <button type="submit" class="btn-navy w-full sm:w-auto" data-sending="<%= m.form.sending %>"><%= m.form.submit %></button>
+</form>

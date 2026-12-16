@@ -1,0 +1,46 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title><%= head.title %></title>
+<meta name="description" content="<%= head.description %>" />
+<link rel="canonical" href="<%= head.canonical %>" />
+<% if (head.robots) { %><meta name="robots" content="<%= head.robots %>" /><% } %>
+<% (head.alternates || []).forEach(function (a) { %><link rel="alternate" hreflang="<%= a.hreflang %>" href="<%= a.href %>" />
+<% }) %>
+
+<meta property="og:type" content="<%= head.ogType %>" />
+<meta property="og:site_name" content="<%= head.ogSiteName %>" />
+<meta property="og:locale" content="<%= head.ogLocale %>" />
+<meta property="og:title" content="<%= head.ogTitle %>" />
+<meta property="og:description" content="<%= head.ogDescription %>" />
+<meta property="og:url" content="<%= head.ogUrl %>" />
+<% if (head.ogImage) { %><meta property="og:image" content="<%= head.ogImage %>" />
+<meta property="og:image:alt" content="<%= head.ogTitle %>" /><% } %>
+<meta name="twitter:card" content="<%= head.ogImage ? 'summary_large_image' : 'summary' %>" />
+<meta name="twitter:title" content="<%= head.ogTitle %>" />
+<meta name="twitter:description" content="<%= head.ogDescription %>" />
+<% if (head.ogImage) { %><meta name="twitter:image" content="<%= head.ogImage %>" /><% } %>
+
+<meta name="theme-color" content="<%= head.themeColor %>" />
+<meta name="author" content="W &amp; B Instruments Pty Ltd" />
+<meta name="geo.region" content="AU-VIC" />
+<meta name="geo.placename" content="Kilsyth, Victoria, Australia" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+
+<%# Preload the primary fonts so the first paint uses the brand faces (reduces CLS / FOUT). %>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" crossorigin />
+
+<link rel="stylesheet" href="<%= assets.css %>" />
+<%# No-flash theme: sets data-theme before first paint (external file keeps the CSP strict, no inline scripts). %>
+<script src="/theme-init.js"></script>
+
+<%# Cloudflare Turnstile anti-spam challenge script %>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<%# Structured data (JSON-LD). Emitted server-side so it is in the source for crawlers. %>
+<% (jsonld || []).forEach(function (block) { %>
+<script type="application/ld+json"><%- JSON.stringify(block) %></script>
+<% }) %>
